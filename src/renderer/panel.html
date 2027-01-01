@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:">
+<title>Momo chat</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 6.5V10l2.4 1.6"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 20 20"><path d="M3.5 6h6M13.5 6h3M3.5 14h3M10.5 14h6"/><circle cx="11.5" cy="6" r="2"/><circle cx="8.5" cy="14" r="2"/></symbol>
+  <symbol id="i-x" viewBox="0 0 20 20"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></symbol>
+  <symbol id="i-back" viewBox="0 0 20 20"><path d="M12 5l-5 5 5 5"/></symbol>
+  <symbol id="i-send" viewBox="0 0 20 20"><path d="M10 16V4.5M5 9.5l5-5 5 5"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 20 20"><rect x="6" y="6" width="8" height="8" rx="1.5" class="solid"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 20 20"><path d="M14.5 9.5l-4.600 4.600a3 3 0 0 1-4.200-4.200l5.400-5.400a2 2 0 0 1 2.800 2.800l-5.300 5.300a1 1 0 0 1-1.400-1.400l4.600-4.600"/></symbol>
+</svg>
+
+<div id="card">
+  <header>
+    <div class="who"><h1 id="title">Momo</h1><button id="status" type="button" data-go="settings"><i></i><span>Looking for my brain</span></button></div>
+    <nav>
+      <button class="icon" id="new" type="button" title="New chat" aria-label="New chat"><svg><use href="#i-plus"/></svg></button>
+      <button class="icon" data-go="history" type="button" title="Past chats" aria-label="Past chats"><svg><use href="#i-clock"/></svg></button>
+      <button class="icon" data-go="settings" type="button" title="Settings" aria-label="Settings"><svg><use href="#i-gear"/></svg></button>
+      <button class="icon" id="close" type="button" title="Close (Esc)" aria-label="Close"><svg><use href="#i-x"/></svg></button>
+    </nav>
+  </header>
+
+  <main id="chat" class="view">
+    <div id="log" aria-live="polite"></div>
+    <form id="composer">
+      <div id="attached" hidden><span></span><button type="button" class="icon small" aria-label="Remove file"><svg><use href="#i-x"/></svg></button></div>
+      <div class="row">
+        <button class="icon" id="attach" type="button" title="Add a text file" aria-label="Add a text file"><svg><use href="#i-clip"/></svg></button>
+        <textarea id="input" rows="1" dir="auto" aria-label="Message"></textarea>
+        <button id="send" type="submit" aria-label="Send"><svg><use href="#i-send"/></svg></button>
+      </div>
+      <input id="file" type="file" hidden>
+    </form>
+  </main>
+
+  <main id="history" class="view" hidden><div class="bar"><button class="icon" data-go="chat" type="button" aria-label="Back to chat"><svg><use href="#i-back"/></svg></button><h2>Past chats</h2></div><div class="scroll" id="history-list"></div></main>
+  <main id="settings" class="view" hidden><div class="bar"><button class="icon" data-go="chat" type="button" aria-label="Back to chat"><svg><use href="#i-back"/></svg></button><h2>Settings</h2></div><div class="scroll" id="settings-body"></div></main>
+  <main id="welcome" class="view" hidden><div class="scroll" id="welcome-body"></div></main>
+</div>
+<script type="module" src="panel.js"></script>
+</body>
+</html>
