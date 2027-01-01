@@ -1,0 +1,20 @@
+MOMO - START HERE
+
+1. Right-click the zip and choose "Extract All". Don't run Momo from inside the zip.
+2. Open the folder "app - ready to run" and double-click Momo.exe.
+   There is nothing to install. Keep all the files in that folder together.
+3. If Windows shows a blue warning: click "More info", then "Run anyway".
+4. In LM Studio: load a small model (Qwen3.5 4B), open the Developer tab,
+   and switch the server on.
+5. Say "Hey Momo", or press Ctrl + Shift + Space.
+
+WHAT IS IN HERE
+  app - ready to run    The finished app. Momo.exe is inside.
+  installer             Momo-Setup-1.0.1.exe, if you prefer to install it.
+  source code           All the code. Start with README.md.
+                        character.js is how he looks, brain.js is how he acts.
+
+IF WINDOWS BLOCKS BOTH .EXE FILES
+  Install Node.js from nodejs.org, open a terminal in "source code", then type:
+      npm install
+      npm start

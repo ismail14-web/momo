@@ -1,0 +1,62 @@
+{
+  "name": "momo-companion",
+  "productName": "Momo",
+  "version": "1.0.1",
+  "description": "A cute desktop companion that flies over when you call its name and answers from your own local AI model.",
+  "main": "src/main/main.js",
+  "author": "Momo project",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"test/*.test.js\"",
+    "dist": "electron-builder --win --x64",
+    "e2e": "node e2e/run.js"
+  },
+  "devDependencies": {
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "sherpa-onnx": "^2.0.4"
+  },
+  "build": {
+    "appId": "app.momo.companion",
+    "productName": "Momo",
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json",
+      "THIRD-PARTY.md"
+    ],
+    "asarUnpack": [
+      "assets/wake/**",
+      "node_modules/sherpa-onnx/**"
+    ],
+    "electronLanguages": [
+      "en-US"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "zip"
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Momo",
+      "artifactName": "Momo-Setup-${version}.${ext}",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "include": "build/installer.nsh"
+    },
+    "publish": null
+  }
+}
